@@ -400,6 +400,7 @@ The components of bamliquidator can all be used independently, but are run toget
 
 * The count is the number of bases in a bin or region.
 * The normalized count is bases per million reads per base: first the count is divided by the total million number of reads in the bam, then we divide by the size of the bin or region.
+    * this normalized count is sometimes described as "rpm/bp" or "rpm per bp"
 
 For example, suppose we run the following command:
 
