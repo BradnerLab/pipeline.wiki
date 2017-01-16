@@ -401,7 +401,7 @@ The components of bamliquidator can all be used independently, but are run toget
 * The count is the number of bases in a bin or region.
 * The normalized count is bases per million reads per base: first the count is divided by the total million number of reads in the bam, then we divide by the size of the bin or region.
 
-For example, suppse we run the following command:
+For example, suppose we run the following command:
 
 ```
 $ bamliquidator_batch -r single_region_test.gff --flatten test_hg19.sorted.bam
