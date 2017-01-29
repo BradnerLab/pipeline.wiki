@@ -335,7 +335,7 @@ export LIBRARY_PATH=/usr/local/lib
             * `sudo yum install wget`
             * `wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-6.noarch.rpm`
             * `sudo rpm -ivh epel-release-latest-6.noarch.rpm`
-        * `sudo yum install git make automake gcc gcc-c++ samtools-devel python-devel boost-devel hdf5-devel gperftools-devel tbb-devel zlib-devel lapack-devel samtools`
+        * `sudo yum install git make automake gcc gcc-c++ samtools-devel python-devel boost-devel hdf5-devel gperftools-devel tbb-devel zlib-devel lapack-devel samtools cmake`
         * python 2.7 is required for bamliquidator, this can be installed along with the required modules like this:
             * `sudo yum install centos-release-SCL scl-utils-build`
             * `sudo yum install python27`
