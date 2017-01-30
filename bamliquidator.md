@@ -7,6 +7,7 @@
 * [Performance](#Performance)  
 * [Developers](#Developers)
     * [getting started check list](#check-list)
+        * [motifliquidator](#ml-check-list)
     * [program components](#components)
 * [Frequently Asked Questions (FAQ)](#FAQ)
     * [What do the counts and normalized counts mean exactly?](#count-meaning)
