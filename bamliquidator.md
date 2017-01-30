@@ -372,7 +372,21 @@ bamliquidator_batch.py: error: too few arguments
 $ 
 ```
 
+<a name="ml-check-list"/>
+
+#### Motif Liquidator Checklist
+
+For Ubuntu 14.04:
+
+1. `sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev`
+2. `git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git && cd pipeline`
+3. `cd liquidator && make`
+4. `make cpp_test && make`
+5. `./cpp_test`
+6. verify last line of cpp_test output says `[  PASSED  ]`
+
 <a name="components"/>
+
 #### Program Components
 
 ![bamliquidator_batch_sequence.png](http://jdimatteo.github.io/images/bamliquidator_batch_sequence.png)
