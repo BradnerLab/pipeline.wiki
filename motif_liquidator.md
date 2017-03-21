@@ -1,4 +1,4 @@
-# motif_liquidator: high performance motif finding in fasta and bam DNA sequences.
+## Motif Liquidator: High Performance Motif Analysis in FASTA and BAM DNA sequences
 
 * up to 80x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * supports [MEME motif format](http://meme-suite.org/doc/meme-format.html)
