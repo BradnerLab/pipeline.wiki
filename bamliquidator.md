@@ -28,6 +28,7 @@
 * there is also a command line utility for counting the number of reads in specified portion of a chromosome, and the count is output to the console
 
 <a name="Install"/>
+
 # Install
 
 These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.  If you aren't running either of these, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
@@ -53,6 +54,7 @@ These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.
  ```
 
 <a name="Upgrade"/>
+
 #### Upgrade
 If you've previously installed with apt-get, you can upgrade to the latest version in the future with the following:
 
@@ -72,6 +74,7 @@ $
 ```
 
 <a name="Uninstall"/>
+
 #### Uninstall
 You can uninstall with the following:
 
@@ -86,8 +89,11 @@ sudo pip uninstall BamLiquidatorBatch
 ```
 
 <a name="Usage"/>
+
 # Usage
+
 <a name="bamliquidator_batch">
+
 #### bamliquidator_batch
 * bamliquidator_batch processes a single .bam file or a directory of bam files, e.g.
 ```
@@ -217,6 +223,7 @@ $
 ```
 
 <a name="flattener"/>
+
 #### bamliquidator_flattener
 * flattener writes hdf5 files to text files
 * flattener is either run via the --flatten argument of bamliquidator_batch, or directly via bamliquidator_flattener
@@ -264,6 +271,7 @@ optional arguments:
 ```
 
 <a name="Performance"/>
+
 # Performance
 
 Peak performance has been observed at over 11 million reads liquidated per second (with 100K bins).  Storage speed is usually the bottleneck, and performance is usually improved by disabling hyperthreading.
@@ -285,6 +293,7 @@ The batch time is the real time reported by the time command, and the liquidatio
 Please email jdimatteo@gmail.com to share your performance results.  Please use the same files for testing: the [.bam file](https://www.dropbox.com/s/bu75ojqr2ibkf57/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam) and [.bai file](https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam.bai); note that this .bam file is a processed version of a publicly available dataset that can be found at http://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE44931 .
 
 <a name="Developers"/>
+
 # Developers
 * bamliquidator was originally developed by Xin Zhong in the laboratory of Ting Wang at Washington University St
 * bamliquidator_batch/bamliquidator_bins/bamliquidator_regions are developed/maintained by John DiMatteo under the direction of Charles Lin (laboratory of James Bradner, Dana-Farber Cancer Institute)
@@ -292,6 +301,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 * source code is available under [The MIT License](http://opensource.org/licenses/MIT): https://github.com/BradnerLab/pipeline
 
 <a name="check-list"/>
+
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
@@ -411,8 +421,11 @@ The components of bamliquidator can all be used independently, but are run toget
     * plots are stored in .html files
 
 <a name="FAQ"/>
+
 # Frequently Asked Questions (FAQ)
+
 <a name="count-meaning"/>
+
 ## What do the counts and normalized counts mean exactly?
 
 * The count is the number of bases in a bin or region.
@@ -456,6 +469,7 @@ $ bamliquidator test_hg19.sorted.bam chr1 10000 10005 . 1 0
 ```
 
 <a name="Troubleshooting"/>
+
 # Troubleshooting
 ## apt-get/pip versions out of sync
 *Problem*
