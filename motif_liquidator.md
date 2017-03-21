@@ -39,7 +39,7 @@ For Ubuntu 14.04:
 6. verify last line of cpp_test output says `[  PASSED  ]`
 7. for usage, review output of `./motif_liquidator -h`
 
-### Creating Binaries
+### Creating Binaries For Distribution
 
 First build from source, then copy all the used libraries into a zip, or just update a previously packaged zip.
 
