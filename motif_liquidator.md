@@ -17,7 +17,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * if you are using a RedHat distribution (including CentOS), download [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
 * if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz) or [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
 * you can also [compile from source](#compile-from-source)
-* please email John DiMatteo at jdimatteo@gmail.com if you need additional binaries or have trouble with the provided binaries or instructions
+* please email John DiMatteo at jdimatteo@boulderlabs.com if you need additional binaries or have trouble with the provided binaries or instructions
 
 For example:
 
