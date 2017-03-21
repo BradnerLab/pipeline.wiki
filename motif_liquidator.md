@@ -9,7 +9,23 @@
 
 ## Quick Start
 
-1. Download binaries for a supported platform or [compile from source](#compile-from-source)
+### 1. Run the binaries and verify tests pass
+
+* if you are using a RedHat distribution (including CentOS), download [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
+* if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz)
+* you can also [compile from source](#compile-from-source)
+* please email John DiMatteo at jdimatteo@gmail.com if you need additional binaries or have trouble with the provided binaries or instructions
+
+For example:
+
+```
+$ wget https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz
+$ tar -xzf liquidator_ubuntu_16_04_latest.tar.gz
+$ cd liquidator
+
+```
+
+2. 
 
 ## Compile from Source
 
@@ -22,3 +38,48 @@ For Ubuntu 14.04:
 5. `./cpp_test`
 6. verify last line of cpp_test output says `[  PASSED  ]`
 7. for usage, review output of `./motif_liquidator -h`
+
+### Creating Binaries
+
+First build from source, then copy all the used libraries into a zip, or just update a previously packaged zip.
+
+E.g. 
+
+```
+liquidator$ cat /etc/issue
+Ubuntu 14.04.5 LTS \n \l
+liquidator$ mkdir liquidator_ubuntu_14_04_latest
+liquidator$ ldd motif_liquidator
+	linux-vdso.so.1 =>  (0x00007ffc4c42c000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f1bc4803000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f1bc45e5000)
+	libtbb.so.2 => /usr/lib/libtbb.so.2 (0x00007f1bc43b0000)
+	libboost_program_options.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.54.0 (0x00007f1bc4142000)
+	libboost_filesystem.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.54.0 (0x00007f1bc3f2c000)
+	libboost_system.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_system.so.1.54.0 (0x00007f1bc3d27000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f1bc3a23000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f1bc371d000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f1bc3506000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1bc313e000)
+	/lib64/ld-linux-x86-64.so.2 (0x000055ca23719000)
+jdimatteo@bb8:~/dev/motifliquidator/liquidator$ ldd motif_liquidator
+	linux-vdso.so.1 =>  (0x00007fff658e8000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007fca772c5000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fca770a7000)
+	libtbb.so.2 => /usr/lib/libtbb.so.2 (0x00007fca76e72000)
+	libboost_program_options.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.54.0 (0x00007fca76c04000)
+	libboost_filesystem.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.54.0 (0x00007fca769ee000)
+	libboost_system.so.1.54.0 => /usr/lib/x86_64-linux-gnu/libboost_system.so.1.54.0 (0x00007fca767e9000)
+	libstdc++.so.6 => /usr/lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fca764e5000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fca761df000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fca75fc8000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fca75c00000)
+	/lib64/ld-linux-x86-64.so.2 (0x000056160a5d0000)
+liquidator$ mkdir liquidator_ubuntu_14_04_latest/liquidator_dependencies_20170321
+liquidator$ cp /lib/x86_64-linux-gnu/libz.so.1 /lib/x86_64-linux-gnu/libpthread.so.0 /usr/lib/libtbb.so.2 /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_system.so.1.54.0 /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /lib/x86_64-linux-gnu/libm.so.6 /lib/x86_64-linux-gnu/libgcc_s.so.1 /lib/x86_64-linux-gnu/libc.so.6 /lib64/ld-linux-x86-64.so.2 liquidator_ubuntu_14_04_latest/liquidator_dependencies_20170321
+liquidator$ cp bamliquidator bamliquidator_bins bamliquidator_regions cpp_test motif_liquidator liquidator_ubuntu_14_04_latest
+liquidator$ git log -n1 > liquidator_ubuntu_14_04_latest/commit_version.txt
+liquidator$ echo "export LD_LIBRARY_PATH=$PWD/liquidator_dependencies_20170321" > liquidator_ubuntu_14_04_latest/source_this_from_this_directory.sh
+liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14_04_latest
+# share on dropbox or something
+```
