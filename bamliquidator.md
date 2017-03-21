@@ -16,6 +16,7 @@
 ![Bam Liquidator Table and Plot](http://jdimatteo.github.io/images/BamLiquidatorTableAndPlot.png)
 
 <a name="Overview"/>
+
 # Overview
 * bamliquidator is a set of tools for analyzing the density of short DNA sequence read alignments in the BAM file format
     * the read counts across multiple genomes are grouped, normalized, summarized, and graphed in interactive html files
