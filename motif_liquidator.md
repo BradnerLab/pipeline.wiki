@@ -7,6 +7,10 @@
 * optimized/tuned C++ code
 * Permissive/Free Licensing with [MIT License](https://opensource.org/licenses/MIT)
 
+## Quick Start
+
+1. Download binaries for a supported platform or [compile from source](#compile-from-source)
+
 ## Compile from Source
 
 For Ubuntu 14.04:
