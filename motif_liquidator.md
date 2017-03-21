@@ -1,5 +1,6 @@
-## Motif Liquidator: High Performance Motif Analysis in FASTA and BAM DNA sequences
+## Motif Liquidator: High Performance DNA Motif Analysis
 
+* supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * up to 80x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * supports [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * exact same results as FIMO (down to the same floating point precision)
@@ -32,7 +33,47 @@ Verify the last line of cpp_test says "PASSED".
 
 You will need to ensure that you source `source_this_from_this_directory.sh` so that the environment has these changes whenever you run `motif_liquidator`.
 
-2. 
+### 2. Run motif_liquidator
+
+For example:
+
+```
+
+```
+
+### 3. Review `motif_liquidator -h`
+
+```
+./motif_liquidator -h
+usage: motif_liquidator [options] motif fasta|bam
+version 1.6.2
+
+Score DNA sequences against a motif, with exact same scores as MEME's FIMO.
+For more info, see https://github.com/BradnerLab/pipeline/wiki/motif_liquidator
+
+positional arguments:
+  motif                   A MEME style position weight matrix file.
+  fasta|bam               A fasta file or (sorted and indexed) bam file.
+
+optional arguments:
+  -b [ --background ] arg MEME style background frequency file.  Note that only
+                          0-order background (single nucleotide) frequenceis 
+                          are currently used (just like FIMO).  Backgrounds 
+                          specified in the motif file are never used (just like
+                          default FIMO behavior).
+  -h [ --help ]           Display this help and exit.
+  -o [ --output ] arg     File to write matches to. Output is fimo style for 
+                          fasta input, and output is a (sorted/indexed) .bam 
+                          for bam input.
+  -r [ --region ] arg     .bed or .gff region file for filtering bam input.
+  -u [ --unmapped-only ]  Only scores unmapped reads from bam.
+  -p [ --print ] arg      For bams, additionally prints detailed fimo style 
+                          output to stdout.  Specify '-p fimo' for fimo style 
+                          output or '-p mapped-fimo' for the sequence name to 
+                          include the chromosome and the for start/stop values 
+                          to be the mapped positions.
+```
+
 
 ## Compile from Source
 
