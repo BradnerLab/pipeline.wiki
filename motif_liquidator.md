@@ -1,11 +1,13 @@
 ## Motif Liquidator: High Performance DNA Motif Analysis
 
-* supports DNA sequences in FASTA file format, with beta support for the BAM file format
+From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
+
 * up to 80x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * supports [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * exact same results as FIMO (down to the same floating point precision)
 * multithreaded and scalable to take advantage of modern hardware
 * optimized/tuned C++ code
+* supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/Free Licensing with [MIT License](https://opensource.org/licenses/MIT)
 
 ## Quick Start
