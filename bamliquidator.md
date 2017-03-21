@@ -387,15 +387,7 @@ $
 
 #### Motif Liquidator Checklist
 
-For Ubuntu 14.04:
-
-1. `sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev`
-2. `git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
-3. `cd pipeline/liquidator`
-4. `make cpp_test && make`
-5. `./cpp_test`
-6. verify last line of cpp_test output says `[  PASSED  ]`
-7. for usage, review output of `./motif_liquidator -h`
+This section has been moved; see https://github.com/BradnerLab/pipeline/wiki/motif_liquidator
 
 <a name="components"/>
 
