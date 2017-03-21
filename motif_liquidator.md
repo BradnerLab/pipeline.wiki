@@ -12,18 +12,25 @@
 ### 1. Run the binaries and verify tests pass
 
 * if you are using a RedHat distribution (including CentOS), download [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
-* if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz)
+* if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz) or [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
 * you can also [compile from source](#compile-from-source)
 * please email John DiMatteo at jdimatteo@gmail.com if you need additional binaries or have trouble with the provided binaries or instructions
 
 For example:
 
 ```
-$ wget https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz
-$ tar -xzf liquidator_ubuntu_16_04_latest.tar.gz
-$ cd liquidator
-
+$ wget https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz
+$ tar -xzf liquidator_ubuntu_14_04_latest.tar.gz
+$ cd liquidator_ubuntu_14_04_latest
+liquidator_ubuntu_14_04_latest$ source source_this_from_this_directory.sh
+liquidator_ubuntu_14_04_latest$ ./cpp_test
+...
+[  PASSED  ] 9 tests
 ```
+
+Verify the last line of cpp_test says "PASSED".
+
+You will need to ensure that you source `source_this_from_this_directory.sh` so that the environment has these changes whenever you run `motif_liquidator`.
 
 2. 
 
