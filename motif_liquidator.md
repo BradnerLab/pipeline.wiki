@@ -80,7 +80,7 @@ Files /dev/fd/63 and /dev/fd/62 are identical
 ## command line usage
 
 ```
-./motif_liquidator -h
+$ motif_liquidator -h
 usage: motif_liquidator [options] motif fasta|bam
 version 1.6.2
 
@@ -123,7 +123,6 @@ For Ubuntu 14.04 and 16.04:
 4. `make cpp_test && make`
 5. `./cpp_test`
 6. verify last line of cpp_test output says `[  PASSED  ]`
-7. for usage, review output of `./motif_liquidator -h`
 
 ### Creating Binaries For Distribution
 
