@@ -295,7 +295,6 @@ Partly warmed run (ran after motif_liquidator so input files already cached in m
 
 ```
 /usr/bin/time -v fimo -verbosity 1 -text -oc FIMO motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo.out                                 
-Wed Mar 22 02:50:52 UTC 2017
 Warning: text mode turns off computation of q-values
 # still running...
 ```
