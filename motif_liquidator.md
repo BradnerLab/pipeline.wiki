@@ -2,7 +2,7 @@
 
 From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
 
-* up to 80x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
+* up to 93x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * supports [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * exact same results as FIMO (down to the same floating point precision)
 * multithreaded and optimized C++ to scale on modern hardware
@@ -50,104 +50,25 @@ $ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.c
 
 In all testing to date, motif_liquidator produces exactly the same results as FIMO, just faster and in different line orders.
 
-For example:
+For example, following example shows exact same results:
 
 ```
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
 $ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
-$ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+$ time motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_HOCOMOCOv9_AHR_si.out
 
-```
+real    0m0.355s
+user    0m5.108s
+sys     0m0.208s
+$ time fimo --motif AHR_si -verbosity 1 -text -oc FIMO HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo_HOCOMOCOv9_AHR_si.out
 
-### Performance Notes
+Warning: text mode turns off computation of q-values
 
-Measurements were done on AWS EC2 instances
-* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 cores High frequency Intel Xeon E5-2666 v3 (Haswell) processors 
-* Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
-* Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
-
-#### setup environment
-
-```
-sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
-
-wget https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz
-tar -xzf liquidator_ubuntu_16_04_latest.tar.gz
-pushd liquidator
-./cpp_test
-popd
-
-wget http://meme-suite.org/meme-software/4.11.3/meme_4.11.3_1.tar.gz
-tar zxf meme_4.11.3_1.tar.gz
-cd meme_4.11.3
-./configure --prefix=$HOME/meme --with-url=http://meme-suite.org --enable-build-libxml2 --enable-build-libxslt
-make
-make test # note that several other meme tools failed but all fimo labeled tests reported passing
-
-wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
-wget http://meme-suite.org/meme-software/Databases/motifs/motif_databases.12.15.tgz
-tar -zxf motif_databases.12.15.tgz
-```
-
-#### measurements
-
-Cold run (while meme also installing):
-
-```
-/usr/bin/time -v motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_cold.out"
-        User time (seconds): 3143.51
-        System time (seconds): 21.96
-        Percent of CPU this job got: 3449%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.77
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 1492368
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 514950
-        Voluntary context switches: 2317
-        Involuntary context switches: 18950
-        Swaps: 0
-        File system inputs: 0
-        File system outputs: 1869568
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
-```
-
-Warm run:
-
-```
-/usr/bin/time -v liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
-        User time (seconds): 3122.78
-        System time (seconds): 35.32
-        Percent of CPU this job got: 3534%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.35
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 1391660
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 684352
-        Voluntary context switches: 1617
-        Involuntary context switches: 8009
-        Swaps: 0
-        File system inputs: 0
-        File system outputs: 1869568
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
-
+real    0m33.340s
+user    0m31.552s
+sys     0m1.780s
+$ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_AHR_si.out)
+Files /dev/fd/63 and /dev/fd/62 are identical
 ```
 
 ## motif_liquidator command line usage
@@ -239,4 +160,125 @@ liquidator$ git log -n1 > liquidator_ubuntu_14_04_latest/commit_version.txt
 liquidator$ echo "export LD_LIBRARY_PATH=$PWD/liquidator_dependencies_20170321" > liquidator_ubuntu_14_04_latest/source_this_from_this_directory.sh
 liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14_04_latest
 # share on dropbox or something
+```
+
+### Performance Notes
+
+Measurements were done on AWS EC2 instances
+* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 cores High frequency Intel Xeon E5-2666 v3 (Haswell) processors 
+* Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
+* Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
+
+#### setup environment
+
+```
+sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
+
+wget https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz
+tar -xzf liquidator_ubuntu_16_04_latest.tar.gz
+pushd liquidator
+./cpp_test # all passed
+popd
+
+wget http://meme-suite.org/meme-software/4.11.3/meme_4.11.3_1.tar.gz
+tar zxf meme_4.11.3_1.tar.gz
+cd meme_4.11.3
+./configure --prefix=$HOME/meme --with-url=http://meme-suite.org --enable-build-libxml2 --enable-build-libxslt
+make
+make test # note that several other meme tools failed but all fimo labeled tests reported passing
+make install
+export PATH=$HOME/meme/bin:$PATH
+
+wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
+wget http://meme-suite.org/meme-software/Databases/motifs/motif_databases.12.15.tgz
+tar -zxf motif_databases.12.15.tgz
+```
+
+#### measurements
+
+Cold run (while meme also installing):
+
+```
+/usr/bin/time -v motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_cold.out"
+        User time (seconds): 3143.51
+        System time (seconds): 21.96
+        Percent of CPU this job got: 3449%
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.77
+        Average shared text size (kbytes): 0
+        Average unshared data size (kbytes): 0
+        Average stack size (kbytes): 0
+        Average total size (kbytes): 0
+        Maximum resident set size (kbytes): 1492368
+        Average resident set size (kbytes): 0
+        Major (requiring I/O) page faults: 0
+        Minor (reclaiming a frame) page faults: 514950
+        Voluntary context switches: 2317
+        Involuntary context switches: 18950
+        Swaps: 0
+        File system inputs: 0
+        File system outputs: 1869568
+        Socket messages sent: 0
+        Socket messages received: 0
+        Signals delivered: 0
+        Page size (bytes): 4096
+        Exit status: 0
+```
+
+Warm run 1 (nothing else running):
+
+```
+/usr/bin/time -v liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+        User time (seconds): 3122.78
+        System time (seconds): 35.32
+        Percent of CPU this job got: 3534%
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.35
+        Average shared text size (kbytes): 0
+        Average unshared data size (kbytes): 0
+        Average stack size (kbytes): 0
+        Average total size (kbytes): 0
+        Maximum resident set size (kbytes): 1391660
+        Average resident set size (kbytes): 0
+        Major (requiring I/O) page faults: 0
+        Minor (reclaiming a frame) page faults: 684352
+        Voluntary context switches: 1617
+        Involuntary context switches: 8009
+        Swaps: 0
+        File system inputs: 0
+        File system outputs: 1869568
+        Socket messages sent: 0
+        Socket messages received: 0
+        Signals delivered: 0
+        Page size (bytes): 4096
+        Exit status: 0
+
+```
+
+Warm run 2 (nothing else running):
+```
+ubuntu@ip-172-31-41-163:~$ /usr/bin/time -v liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+        User time (seconds): 3190.81
+        System time (seconds): 50.04
+        Percent of CPU this job got: 3464%
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.54
+        Average shared text size (kbytes): 0
+        Average unshared data size (kbytes): 0
+        Average stack size (kbytes): 0
+        Average total size (kbytes): 0
+        Maximum resident set size (kbytes): 1421576
+        Average resident set size (kbytes): 0
+        Major (requiring I/O) page faults: 0
+        Minor (reclaiming a frame) page faults: 953441
+        Voluntary context switches: 3288
+        Involuntary context switches: 7730
+        Swaps: 0
+        File system inputs: 0
+        File system outputs: 1869568
+        Socket messages sent: 0
+        Socket messages received: 0
+        Signals delivered: 0
+        Page size (bytes): 4096
+        Exit status: 0
 ```
