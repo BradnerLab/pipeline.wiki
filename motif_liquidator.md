@@ -111,7 +111,9 @@ optional arguments:
 ```
 
 
-## Compile from Source
+## Developer Notes
+
+### Compile from Source
 
 For Ubuntu 14.04 and 16.04:
 
@@ -168,14 +170,14 @@ liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14
 # share on dropbox or something
 ```
 
-### Performance Notes
+## Performance Notes
 
 Measurements were done on AWS EC2 instances
 * [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 cores High frequency Intel Xeon E5-2666 v3 (Haswell) processors 
 * Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
 * Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
 
-#### setup environment
+### setup environment
 
 ```
 sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
@@ -200,7 +202,7 @@ wget http://meme-suite.org/meme-software/Databases/motifs/motif_databases.12.15.
 tar -zxf motif_databases.12.15.tgz
 ```
 
-#### measurements
+### measurements
 
 Cold run (while meme also installing):
 
@@ -287,4 +289,13 @@ ubuntu@ip-172-31-41-163:~$ /usr/bin/time -v liquidator/motif_liquidator motif_da
         Signals delivered: 0
         Page size (bytes): 4096
         Exit status: 0
+```
+
+Partly warmed run (ran after motif_liquidator so input files already cached in memory):
+
+```
+/usr/bin/time -v fimo -verbosity 1 -text -oc FIMO motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo.out                                 
+Wed Mar 22 02:50:52 UTC 2017
+Warning: text mode turns off computation of q-values
+# still running...
 ```
