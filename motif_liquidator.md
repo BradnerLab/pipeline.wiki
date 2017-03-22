@@ -20,7 +20,9 @@ Download one of the following binaries:
 * Ubuntu 16.04 Xenial [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz)
 * Ubuntu 14.04 Trusty [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
 
-You can also [compile from source](#compile-from-source).  Please email John DiMatteo at jdimatteo@boulderlabs.com if you need additional binaries or have trouble with the provided binaries or instructions.  This wiki will be updated with links to newer binaries as they become available.
+If you aren't sure which to download, check `cat /etc/issue`. If you have any problems getting started (e.g. need additional binaries, unit tests fail, etc.), please email John DiMatteo at jdimatteo@boulderlabs.com.
+
+This wiki will be updated with links to newer binaries as they become available.
 
 ### 2. Verify Tests Pass
 
