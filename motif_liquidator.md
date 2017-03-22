@@ -5,8 +5,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * up to 80x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * supports [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * exact same results as FIMO (down to the same floating point precision)
-* multithreaded and scalable to take advantage of modern hardware
-* optimized/tuned C++ code
+* multithreaded and optimized C++ to scale on modern hardware
 * supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/Free Licensing with [MIT License](https://opensource.org/licenses/MIT)
 
@@ -40,10 +39,21 @@ You will need to ensure that you source `source_this_from_this_directory.sh` so 
 For example:
 
 ```
+$ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
+$ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+```
+
+## Performance
+
+```
+$ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
+$ wget http://meme-suite.org/meme-software/Databases/motifs/motif_databases.12.15.tgz
+$ tar -zxf motif_databases.12.15.tgz
+$ /usr/bin/time -v motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
 
 ```
 
-### 3. Review `motif_liquidator -h`
+## motif_liquidator command line usage
 
 ```
 ./motif_liquidator -h
