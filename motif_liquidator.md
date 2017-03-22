@@ -13,12 +13,16 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 
 ## Quick Start
 
-### 1. Download and verify tests pass
+### 1. Download
 
-* if you are using a RedHat distribution (including CentOS), download [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
-* if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz) or [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
-* you can also [compile from source](#compile-from-source)
-* please email John DiMatteo at jdimatteo@boulderlabs.com if you need additional binaries or have trouble with the provided binaries or instructions
+Download one of the following binaries:
+* RedHat/CentOS: [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
+* Ubuntu 16.04 Xenial [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz)
+* Ubuntu 14.04 Trusty [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
+
+You can also [compile from source](#compile-from-source).  Please email John DiMatteo at jdimatteo@boulderlabs.com if you need additional binaries or have trouble with the provided binaries or instructions.  This wiki will be updated with links to newer binaries as they become available.
+
+### 2. Verify Tests Pass
 
 For example:
 
@@ -43,6 +47,8 @@ $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg1
 $ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
 $ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
 ```
+
+Note that if you don't otherwise have the prerequisite shared libraries installed, you will need to `source source_this_from_this_directory.sh` as shown in the "Verify Tests Pass" section.
 
 ## Comparison to FIMO
 
