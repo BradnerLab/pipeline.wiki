@@ -40,10 +40,31 @@ For example:
 
 ```
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
+$ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
 $ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
 ```
 
-## Performance
+## Comparison to FIMO
+
+### Correctness
+
+In all testing to date, motif_liquidator produces exactly the same results as FIMO, just faster and in different line orders.
+
+For example:
+
+```
+$ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
+$ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
+$ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+
+```
+
+### Performance
+
+Measurements were done on AWS EC2 instances
+* c4.8xlarge
+* Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
+* Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
 
 ```
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
@@ -89,9 +110,9 @@ optional arguments:
 
 ## Compile from Source
 
-For Ubuntu 14.04:
+For Ubuntu 14.04 and 16.04:
 
-1. `sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev`
+1. `sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++`
 2. `git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
 3. `cd pipeline/liquidator`
 4. `make cpp_test && make`
