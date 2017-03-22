@@ -13,7 +13,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 
 ## Quick Start
 
-### 1. Run the binaries and verify tests pass
+### 1. Download and verify tests pass
 
 * if you are using a RedHat distribution (including CentOS), download [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
 * if you are using an Ubuntu distribution, download [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz) or [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
