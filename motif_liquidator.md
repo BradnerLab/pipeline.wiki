@@ -38,7 +38,7 @@ liquidator_ubuntu_14_04_latest$ ./cpp_test
 
 Verify the last line of cpp_test says "PASSED".
 
-### 2. Run motif_liquidator
+### 3. Run motif_liquidator
 
 For example:
 
