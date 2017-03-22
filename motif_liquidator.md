@@ -34,8 +34,6 @@ liquidator_ubuntu_14_04_latest$ ./cpp_test
 
 Verify the last line of cpp_test says "PASSED".
 
-You will need to ensure that you source `source_this_from_this_directory.sh` so that the environment has these changes whenever you run `motif_liquidator`.
-
 ### 2. Run motif_liquidator
 
 For example:
