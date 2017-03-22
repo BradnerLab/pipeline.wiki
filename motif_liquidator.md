@@ -77,7 +77,7 @@ $ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_A
 Files /dev/fd/63 and /dev/fd/62 are identical
 ```
 
-## motif_liquidator command line usage
+## command line usage
 
 ```
 ./motif_liquidator -h
