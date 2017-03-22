@@ -171,7 +171,7 @@ liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14
 ## Performance Notes
 
 Measurements were done on AWS EC2 instances
-* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 cores High frequency Intel Xeon E5-2666 v3 (Haswell) processors 
+* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors 
 * Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
 * Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
 
