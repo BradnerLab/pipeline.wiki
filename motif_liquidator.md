@@ -9,6 +9,8 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/Free Licensing with [MIT License](https://opensource.org/licenses/MIT)
 
+![](https://github.com/BradnerLab/pipeline/wiki/Fast.png)
+
 ## Quick Start
 
 ### 1. Run the binaries and verify tests pass
