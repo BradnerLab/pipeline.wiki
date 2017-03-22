@@ -52,11 +52,9 @@ Note that if you don't otherwise have the prerequisite shared libraries installe
 
 ## Comparison to FIMO
 
-### Correctness
-
 In all testing to date, motif_liquidator produces exactly the same results as FIMO, just faster and in different line orders.
 
-For example, following example shows exact same results:
+For example, following example shows motif_liquidator producing exact same results 93x faster:
 
 ```
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
@@ -77,7 +75,7 @@ $ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_A
 Files /dev/fd/63 and /dev/fd/62 are identical
 ```
 
-## command line usage
+## Command line usage
 
 ```
 $ motif_liquidator -h
