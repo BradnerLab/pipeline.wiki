@@ -71,6 +71,7 @@ Warning: text mode turns off computation of q-values
 real    0m33.340s
 user    0m31.552s
 sys     0m1.780s
+
 $ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_AHR_si.out)
 Files /dev/fd/63 and /dev/fd/62 are identical
 ```
