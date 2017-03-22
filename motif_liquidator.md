@@ -5,7 +5,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 ![](https://github.com/BradnerLab/pipeline/wiki/Fast.png)
 
 * Up to 93x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
-    * uses [MEME motif format](http://meme-suite.org/doc/meme-format.html)
+    * uses same [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * motif_liquidator and FIMO results are identical
 * Multithreaded and optimized C++ to scale on modern hardware
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
