@@ -182,11 +182,11 @@ Measurements were done on AWS EC2 instances
 ```
 sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
 
-wget https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz
-tar -xzf liquidator_ubuntu_16_04_latest.tar.gz
-pushd liquidator
-./cpp_test # all passed
-popd
+git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
+cd pipeline/liquidator
+make cpp_test && make
+./cpp_test # passed
+git log -n1 # commit 805838e3d9cfe711f69cb7ca17a30e5fb02ed97a
 
 wget http://meme-suite.org/meme-software/4.11.3/meme_4.11.3_1.tar.gz
 tar zxf meme_4.11.3_1.tar.gz
@@ -207,88 +207,59 @@ tar -zxf motif_databases.12.15.tgz
 Cold run (while meme also installing):
 
 ```
-/usr/bin/time -v motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_cold.out"
-        User time (seconds): 3143.51
-        System time (seconds): 21.96
-        Percent of CPU this job got: 3449%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.77
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 1492368
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 514950
-        Voluntary context switches: 2317
-        Involuntary context switches: 18950
-        Swaps: 0
-        File system inputs: 0
-        File system outputs: 1869568
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
+/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+	User time (seconds): 3220.77
+	System time (seconds): 47.66
+	Percent of CPU this job got: 3424%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.42
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1383536
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1032537
+	Voluntary context switches: 4325
+	Involuntary context switches: 7147
+	Swaps: 0
+	File system inputs: 436416
+	File system outputs: 1869568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
 ```
 
 Warm run 1 (nothing else running):
 
 ```
-/usr/bin/time -v liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
-        User time (seconds): 3122.78
-        System time (seconds): 35.32
-        Percent of CPU this job got: 3534%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.35
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 1391660
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 684352
-        Voluntary context switches: 1617
-        Involuntary context switches: 8009
-        Swaps: 0
-        File system inputs: 0
-        File system outputs: 1869568
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
-
-```
-
-Warm run 2 (nothing else running):
-```
-ubuntu@ip-172-31-41-163:~$ /usr/bin/time -v liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-        Command being timed: "liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
-        User time (seconds): 3190.81
-        System time (seconds): 50.04
-        Percent of CPU this job got: 3464%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 1:33.54
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 1421576
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 953441
-        Voluntary context switches: 3288
-        Involuntary context switches: 7730
-        Swaps: 0
-        File system inputs: 0
-        File system outputs: 1869568
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
+/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+	User time (seconds): 3210.82
+	System time (seconds): 63.38
+	Percent of CPU this job got: 3465%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.48
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 1392236
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 1208352
+	Voluntary context switches: 2918
+	Involuntary context switches: 7564
+	Swaps: 0
+	File system inputs: 16
+	File system outputs: 1869568
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
 ```
 
 Partly warmed run (ran after motif_liquidator so input files already cached in memory):
@@ -319,4 +290,11 @@ Warning: text mode turns off computation of q-values
         Signals delivered: 0
         Page size (bytes): 4096
         Exit status: 0
+```
+
+Correctness test:
+```
+sort fimo.out > fimo.out.sorted
+sort motifliquidator.out > motifliquidator.out.sorted
+diff -s fimo.out.sorted motifliquidator.out.sorted
 ```
