@@ -305,17 +305,11 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
     * Ubuntu 13.10 or later
-        * dependencies in default apt repo:
-        ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr
-        ````
+        * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr`
         * install bokeh:
             * `sudo pip install bokeh`
     * Ubuntu 12.04 LTS
-        * dependencies in default apt repo:
-        ````
-sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev
-        ````
+        * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev`
         * install bokeh
              * `sudo pip install six --upgrade`
              * `sudo pip install bokeh`
@@ -334,10 +328,8 @@ sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-tim
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
             * if `/usr/local/include/` and/or `/usr/local/lib` aren't included in the C++ default search paths, add it, e.g. by adding the following to your `~/.profile`:
-            ```
-export CPATH=/usr/local/include
-export LIBRARY_PATH=/usr/local/lib
-            ```
+                * `export CPATH=/usr/local/include`
+                * `export LIBRARY_PATH=/usr/local/lib`
         * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
              * e.g. download `get-pip.py` then `run sudo python get-pip.py`
         * `pip install six numexpr cython tables --upgrade --user`
