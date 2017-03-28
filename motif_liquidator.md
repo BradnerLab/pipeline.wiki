@@ -173,28 +173,26 @@ liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14
 ## Performance Notes
 
 Measurements were done on AWS EC2 instances
-* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors, 60 GB memory
-* Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-5e63d13e
+* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors 
+* Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
 * Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
 
 ### setup environment
 
 ```
-sudo apt-get update
 sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
 
-wget https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz
-tar -xzf liquidator_ubuntu_14_04_latest.tar.gz
-pushd liquidator_ubuntu_14_04_latest
-./cpp_test # all passed
-head -n1 commit_version.txt # commit 369ed738089022c4e70a8d3a0aae5622ec372845
-popd
+git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
+cd pipeline/liquidator
+make cpp_test && make
+./cpp_test # passed
+git log -n1 # commit 805838e3d9cfe711f69cb7ca17a30e5fb02ed97a
 
-wget http://meme-suite.org/meme-software/4.10.1/meme_4.10.1_4.tar.gz
-tar zxf meme_4.10.1_4.tar.gz
-cd meme_4.10.1
+wget http://meme-suite.org/meme-software/4.11.3/meme_4.11.3_1.tar.gz
+tar zxf meme_4.11.3_1.tar.gz
+cd meme_4.11.3
 ./configure --prefix=$HOME/meme --with-url=http://meme-suite.org --enable-build-libxml2 --enable-build-libxslt
-make -j36
+make
 make test # note that several other meme tools failed but all fimo labeled tests reported passing
 make install
 export PATH=$HOME/meme/bin:$PATH
@@ -209,24 +207,24 @@ tar -zxf motif_databases.12.15.tgz
 Cold run (while meme also installing):
 
 ```
-/usr/bin/time -v liquidator_ubuntu_14_04_latest/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_cold.out
-	Command being timed: "liquidator_ubuntu_14_04_latest/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_cold.out"
-	User time (seconds): 3141.52
-	System time (seconds): 8.60
-	Percent of CPU this job got: 3541%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:28.95
+/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+	User time (seconds): 3220.77
+	System time (seconds): 47.66
+	Percent of CPU this job got: 3424%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.42
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1368740
+	Maximum resident set size (kbytes): 1383536
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 351865
-	Voluntary context switches: 1101
-	Involuntary context switches: 266831
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 1032537
+	Voluntary context switches: 4325
+	Involuntary context switches: 7147
 	Swaps: 0
-	File system inputs: 0
+	File system inputs: 436416
 	File system outputs: 1869568
 	Socket messages sent: 0
 	Socket messages received: 0
@@ -238,24 +236,24 @@ Cold run (while meme also installing):
 Warm run 1 (nothing else running):
 
 ```
-/usr/bin/time -v liquidator_ubuntu_14_04_latest/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_warm.out
-	Command being timed: "liquidator_ubuntu_14_04_latest/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_warm.out"
-	User time (seconds): 3161.41
-	System time (seconds): 7.02
-	Percent of CPU this job got: 3543%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:29.41
+/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
+	User time (seconds): 3210.82
+	System time (seconds): 63.38
+	Percent of CPU this job got: 3465%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.48
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1370088
+	Maximum resident set size (kbytes): 1392236
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 360621
-	Voluntary context switches: 865
-	Involuntary context switches: 267192
+	Minor (reclaiming a frame) page faults: 1208352
+	Voluntary context switches: 2918
+	Involuntary context switches: 7564
 	Swaps: 0
-	File system inputs: 0
+	File system inputs: 16
 	File system outputs: 1869568
 	Socket messages sent: 0
 	Socket messages received: 0
@@ -267,26 +265,26 @@ Warm run 1 (nothing else running):
 Partly warmed run (ran after motif_liquidator so input files already cached in memory):
 
 ```
-/usr/bin/time -v fimo -verbosity 1 -text -oc FIMO motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo.out
+/usr/bin/time -v fimo -verbosity 1 -text -oc FIMO motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo.out                                 
 Warning: text mode turns off computation of q-values
         Command being timed: "fimo -verbosity 1 -text -oc FIMO motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta"
-        User time (seconds): 11932.90
-        System time (seconds): 18.77
+        User time (seconds): 14007.83
+        System time (seconds): 811.88
         Percent of CPU this job got: 99%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 3:19:13
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 4:07:03
         Average shared text size (kbytes): 0
         Average unshared data size (kbytes): 0
         Average stack size (kbytes): 0
         Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 4308
+        Maximum resident set size (kbytes): 641932
         Average resident set size (kbytes): 0
         Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 21267
-        Voluntary context switches: 82
-        Involuntary context switches: 1015713
+        Minor (reclaiming a frame) page faults: 29749862
+        Voluntary context switches: 5074
+        Involuntary context switches: 18926
         Swaps: 0
         File system inputs: 0
-        File system outputs: 1869888
+        File system outputs: 1869896
         Socket messages sent: 0
         Socket messages received: 0
         Signals delivered: 0
