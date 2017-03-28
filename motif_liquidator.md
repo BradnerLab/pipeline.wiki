@@ -16,7 +16,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 
 ![](https://github.com/BradnerLab/pipeline/wiki/Fast.png)
 
-* Find/score hundreds of motifs across millions of DNA reads in seconds
+* Find/score hundreds of [motifs](https://en.wikipedia.org/wiki/Sequence_motif) across millions of DNA reads in seconds
 * Up to 160x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * uses same [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * motif_liquidator and FIMO results are identical
