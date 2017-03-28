@@ -1,3 +1,5 @@
+# Motif Liquidator: High Performance DNA Motif Analysis
+
 * [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
 * [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
 * [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
@@ -8,8 +10,6 @@
 * [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#reproducible-performance-tests)
 
 ## Overview
-
-### *Motif Liquidator: High Performance DNA Motif Analysis*
 
 From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
 
