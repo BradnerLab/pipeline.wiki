@@ -16,9 +16,9 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 ### 1. Download
 
 Download one of the following binaries:
-* RedHat/CentOS: [liquidator_centos_6_8_latest.tar.gz](https://www.dropbox.com/s/xht3hhikggy5sbj/liquidator_centos_6_8_latest.tar.gz)
-* Ubuntu 16.04 Xenial [liquidator_ubuntu_16_04_latest.tar.gz](https://www.dropbox.com/s/u3ykqnj48cyyytk/liquidator_ubuntu_16_04_latest.tar.gz)
-* Ubuntu 14.04 Trusty [liquidator_ubuntu_14_04_latest.tar.gz](https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz)
+* RedHat/CentOS: [liquidator_1.8_centos_6_8.tar.gz](https://www.dropbox.com/sh/342j6x5cx2r1vr8/AAAdqAB--xjgwgYcYPsBw-QBa/liquidator_1.8_centos_6_8.tar.gz)
+* Ubuntu 16.04 Xenial [liquidator_1.8_ubuntu_16_04.tar.gz](https://www.dropbox.com/sh/342j6x5cx2r1vr8/AACWotjJDLb8ya1gSj2aQpMma/liquidator_1.8_ubuntu_16_04.tar.gz)
+* Ubuntu 14.04 Trusty [liquidator_1.8_ubuntu_14_04.tar.gz](https://www.dropbox.com/sh/342j6x5cx2r1vr8/AACCLH6HLOZ2DHy3SgBh_lfya/liquidator_1.8_ubuntu_14_04.tar.gz)
 
 If you aren't sure which to download, check `cat /etc/issue`. If you have any problems getting started (e.g. need additional binaries, unit tests fail, etc.), please email John DiMatteo at jdimatteo@boulderlabs.com.
 
