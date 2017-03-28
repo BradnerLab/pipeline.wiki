@@ -56,23 +56,15 @@ Note that if you don't otherwise have the prerequisite shared libraries installe
 
 In all testing to date, motif_liquidator produces exactly the same results as FIMO, just faster and in different line orders.
 
-For example, following example shows motif_liquidator producing exact same results 93x faster:
+For example, following example shows motif_liquidator producing exact same results:
 
 ```
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
 $ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
-$ time motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_HOCOMOCOv9_AHR_si.out
+$ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_HOCOMOCOv9_AHR_si.out
 
-real    0m0.355s
-user    0m5.108s
-sys     0m0.208s
-
-$ time fimo --motif AHR_si -verbosity 1 -text -oc FIMO HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo_HOCOMOCOv9_AHR_si.out
+$ fimo --motif AHR_si -verbosity 1 -text -oc FIMO HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta > fimo_HOCOMOCOv9_AHR_si.out
 Warning: text mode turns off computation of q-values
-
-real    0m33.340s
-user    0m31.552s
-sys     0m1.780s
 
 $ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_AHR_si.out)
 Files /dev/fd/63 and /dev/fd/62 are identical
