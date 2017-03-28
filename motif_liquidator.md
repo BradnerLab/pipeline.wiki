@@ -7,7 +7,9 @@
     * [Creating Binaries For Distribution](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#creating-binaries-for-distribution)
 * [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#reproducible-performance-tests)
 
-## Motif Liquidator: High Performance DNA Motif Analysis
+## Overview
+
+### *Motif Liquidator: High Performance DNA Motif Analysis*
 
 From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
 
