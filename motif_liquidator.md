@@ -19,7 +19,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * [Developer Notes](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#developer-notes)
     * [Compile from Source](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#compile-from-source)
     * [Creating Binaries For Distribution](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#creating-binaries-for-distribution)
-* [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#performance-notes)
+* [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#reproducible-performance-tests)
 
 ***
 
