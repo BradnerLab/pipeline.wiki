@@ -48,7 +48,7 @@ $ cd liquidator
 liquidator$ source source_this_from_this_directory.sh
 liquidator$ ./cpp_test
 ...
-[  PASSED  ] 9 tests
+[  PASSED  ]
 ```
 
 Verify the last line of cpp_test says "PASSED".
