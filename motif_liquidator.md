@@ -84,9 +84,9 @@ Files /dev/fd/63 and /dev/fd/62 are identical
 ## Command Line Usage
 
 ```
-$ motif_liquidator -h
+$ motif_liquidator --help
 usage: motif_liquidator [options] motif fasta|bam
-version 1.6.2
+version 1.8.0-030671e
 
 Score DNA sequences against a motif, with exact same scores as MEME's FIMO.
 For more info, see https://github.com/BradnerLab/pipeline/wiki/motif_liquidator
@@ -96,6 +96,7 @@ positional arguments:
   fasta|bam               A fasta file or (sorted and indexed) bam file.
 
 optional arguments:
+  -m [ --motif-name ] arg Motif name (default is all motifs in the motif file)
   -b [ --background ] arg MEME style background frequency file.  Note that only
                           0-order background (single nucleotide) frequenceis 
                           are currently used (just like FIMO).  Backgrounds 
