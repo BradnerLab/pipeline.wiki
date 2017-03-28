@@ -32,7 +32,7 @@ Download one of the following binaries:
 * Ubuntu 16.04 Xenial [liquidator_1.8_ubuntu_16_04.tar.gz](https://www.dropbox.com/sh/342j6x5cx2r1vr8/AACWotjJDLb8ya1gSj2aQpMma/liquidator_1.8_ubuntu_16_04.tar.gz)
 * Ubuntu 14.04 Trusty [liquidator_1.8_ubuntu_14_04.tar.gz](https://www.dropbox.com/sh/342j6x5cx2r1vr8/AACCLH6HLOZ2DHy3SgBh_lfya/liquidator_1.8_ubuntu_14_04.tar.gz)
 
-If you aren't sure which to download, check `cat /etc/issue`. If you have any problems getting started (e.g. need additional binaries, unit tests fail, etc.), please email John DiMatteo at jdimatteo@boulderlabs.com.
+If you aren't sure which to download, check `cat /etc/issue`. If you have any problems getting started (e.g. need additional binaries, unit tests fail, etc.), please email John DiMatteo at jdimatteo@boulderlabs.com
 
 This wiki will be updated with links to newer binaries as they become available.
 
