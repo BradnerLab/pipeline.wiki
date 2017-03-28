@@ -1,6 +1,7 @@
 ## Motif Liquidator: High Performance DNA Motif Analysis
 
 * [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
+    * [Collaborators](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#Collaborators)
 * [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
     * [Download](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#1-download)
 * [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
@@ -20,7 +21,7 @@
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/free licensing with [MIT License](https://opensource.org/licenses/MIT)
 
-## Colaborators
+### Collaborators
 
 From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
 
