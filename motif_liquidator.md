@@ -117,6 +117,8 @@ For Ubuntu 14.04 and 16.04:
 5. `./cpp_test`
 6. verify last line of cpp_test output says `[  PASSED  ]`
 
+The [bamliquidator build instructions](https://github.com/BradnerLab/pipeline/wiki/bamliquidator#developers) might be helpful for building on RedHat/CentOS and MacOS.
+
 ### Creating Binaries For Distribution
 
 First build from source, then copy all the used libraries into a zip, or just update a previously packaged zip.
