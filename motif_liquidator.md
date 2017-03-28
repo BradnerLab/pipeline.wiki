@@ -12,10 +12,6 @@
 
 ## Overview
 
-From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
-
-![](https://github.com/BradnerLab/pipeline/wiki/Fast.png)
-
 * Find/score hundreds of [motifs](https://en.wikipedia.org/wiki/Sequence_motif) across millions of DNA reads in seconds
 * Up to 160x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * uses same [MEME motif format](http://meme-suite.org/doc/meme-format.html)
@@ -23,6 +19,22 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * Multithreaded and optimized C++ to scale
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/free licensing with [MIT License](https://opensource.org/licenses/MIT)
+
+## Colaborators
+
+From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
+
+* John DiMatteo
+    * Senior Software Engineer at [Boulder Labs](http://www.boulderlabs.com/)
+* [Charles Y. Lin, Ph.D.](https://www.bcm.edu/people/view/charles-lin-ph-d/ddaaa0c6-4ffc-11e5-8d53-005056b104be)
+    * Assistant Professor, Department of Molecular and Human Genetics, Dan L. Duncan Cancer Center, Baylor College of Medicine
+    * [charleslinlab.org](https://www.charleslinlab.org/)
+* Alexander Federation, Ph.D
+    * Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
+University of Washington
+    * (alexfederation.com)[http://www.alexfederation.com/]
+* Adam Torgerson
+    * Co-owner of [Boulder Labs](http://www.boulderlabs.com/)
 
 ## Quick Start
 
