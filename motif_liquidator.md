@@ -1,3 +1,12 @@
+* [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
+* [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
+* [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
+* [Command Line Usage](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#command-line-usage)
+* [Developer Notes](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#developer-notes)
+    * [Compile from Source](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#compile-from-source)
+    * [Creating Binaries For Distribution](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#creating-binaries-for-distribution)
+* [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#reproducible-performance-tests)
+
 ## Motif Liquidator: High Performance DNA Motif Analysis
 
 From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
@@ -10,19 +19,6 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * Multithreaded and optimized C++ to scale
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/free licensing with [MIT License](https://opensource.org/licenses/MIT)
-
-***
-
-* [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
-* [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
-* [Command Line Usage](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#command-line-usage)
-* [Developer Notes](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#developer-notes)
-    * [Compile from Source](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#compile-from-source)
-    * [Creating Binaries For Distribution](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#creating-binaries-for-distribution)
-* [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#reproducible-performance-tests)
-
-***
-
 
 ## Quick Start
 
