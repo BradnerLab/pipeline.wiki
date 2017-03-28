@@ -29,11 +29,11 @@ This wiki will be updated with links to newer binaries as they become available.
 For example:
 
 ```
-$ wget https://www.dropbox.com/s/czaw1vac3qtvrf4/liquidator_ubuntu_14_04_latest.tar.gz
-$ tar -xzf liquidator_ubuntu_14_04_latest.tar.gz
-$ cd liquidator_ubuntu_14_04_latest
-liquidator_ubuntu_14_04_latest$ source source_this_from_this_directory.sh
-liquidator_ubuntu_14_04_latest$ ./cpp_test
+$ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AACCLH6HLOZ2DHy3SgBh_lfya/liquidator_1.8_ubuntu_14_04.tar.gz
+$ tar -xzf liquidator_1.8_ubuntu_14_04.tar.gz
+$ cd liquidator
+liquidator$ source source_this_from_this_directory.sh
+liquidator$ ./cpp_test
 ...
 [  PASSED  ] 9 tests
 ```
@@ -128,7 +128,7 @@ E.g.
 ```
 liquidator$ cat /etc/issue
 Ubuntu 14.04.5 LTS \n \l
-liquidator$ mkdir liquidator_ubuntu_14_04_latest
+liquidator$ mkdir liquidator
 liquidator$ ldd motif_liquidator
 	linux-vdso.so.1 =>  (0x00007ffc4c42c000)
 	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f1bc4803000)
@@ -155,12 +155,11 @@ jdimatteo@bb8:~/dev/motifliquidator/liquidator$ ldd motif_liquidator
 	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fca75fc8000)
 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fca75c00000)
 	/lib64/ld-linux-x86-64.so.2 (0x000056160a5d0000)
-liquidator$ mkdir liquidator_ubuntu_14_04_latest/liquidator_dependencies_20170321
-liquidator$ cp /lib/x86_64-linux-gnu/libz.so.1 /lib/x86_64-linux-gnu/libpthread.so.0 /usr/lib/libtbb.so.2 /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_system.so.1.54.0 /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /lib/x86_64-linux-gnu/libm.so.6 /lib/x86_64-linux-gnu/libgcc_s.so.1 /lib/x86_64-linux-gnu/libc.so.6 /lib64/ld-linux-x86-64.so.2 liquidator_ubuntu_14_04_latest/liquidator_dependencies_20170321
-liquidator$ cp bamliquidator bamliquidator_bins bamliquidator_regions cpp_test motif_liquidator liquidator_ubuntu_14_04_latest
-liquidator$ git log -n1 > liquidator_ubuntu_14_04_latest/commit_version.txt
-liquidator$ echo "export LD_LIBRARY_PATH=$PWD/liquidator_dependencies_20170321" > liquidator_ubuntu_14_04_latest/source_this_from_this_directory.sh
-liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14_04_latest
+liquidator$ mkdir liquidator/liquidator_dependencies_20170321
+liquidator$ cp /lib/x86_64-linux-gnu/libz.so.1 /lib/x86_64-linux-gnu/libpthread.so.0 /usr/lib/libtbb.so.2 /usr/lib/x86_64-linux-gnu/libboost_program_options.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_filesystem.so.1.54.0 /usr/lib/x86_64-linux-gnu/libboost_system.so.1.54.0 /usr/lib/x86_64-linux-gnu/libstdc++.so.6 /lib/x86_64-linux-gnu/libm.so.6 /lib/x86_64-linux-gnu/libgcc_s.so.1 /lib/x86_64-linux-gnu/libc.so.6 /lib64/ld-linux-x86-64.so.2 liquidator/liquidator_dependencies_20170321
+liquidator$ cp bamliquidator bamliquidator_bins bamliquidator_regions cpp_test motif_liquidator liquidator
+liquidator$ vim liquidator/source_this_from_this_directory.sh # copy from a prior build
+liquidator$ tar -czvf liquidator_1.6_ubuntu_14_04.tar.gz liquidator
 # share on dropbox or something
 ```
 
