@@ -32,7 +32,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * Alexander Federation, Ph.D
     * Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
 University of Washington
-    * (alexfederation.com)[http://www.alexfederation.com/]
+    * [alexfederation.com](http://www.alexfederation.com/)
 * Adam Torgerson
     * Co-owner of [Boulder Labs](http://www.boulderlabs.com/)
 
