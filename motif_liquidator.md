@@ -4,7 +4,7 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 
 ![](https://github.com/BradnerLab/pipeline/wiki/Fast.png)
 
-* Up to 93x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
+* Up to 160x faster than [MEME FIMO](http://meme-suite.org/doc/fimo.html)
     * uses same [MEME motif format](http://meme-suite.org/doc/meme-format.html)
     * motif_liquidator and FIMO results are identical
 * Multithreaded and optimized C++ to scale on modern hardware
@@ -173,7 +173,7 @@ liquidator$ tar -czvf liquidator_ubuntu_14_04_latest.tar.gz liquidator_ubuntu_14
 ## Performance Notes
 
 Measurements were done on AWS EC2 instances
-* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors 
+* [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors, 60 GB memory
 * Ubuntu Server 16.04 LTS (HVM), SSD Volume Type - ami-f4cc1de2
 * Provisioned IOPs SSD (IO1): 100 GiB and 5000 IOPS
 
@@ -186,7 +186,8 @@ git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
 cd pipeline/liquidator
 make cpp_test && make
 ./cpp_test # passed
-git log -n1 # commit 805838e3d9cfe711f69cb7ca17a30e5fb02ed97a
+./motif_liquidator --version # version 1.8.0-030671e
+git log -1 # 3/28/2017 commit 030671e05178180b991bcca2e8abeb59d7c7cded
 
 wget http://meme-suite.org/meme-software/4.11.3/meme_4.11.3_1.tar.gz
 tar zxf meme_4.11.3_1.tar.gz
@@ -204,28 +205,28 @@ tar -zxf motif_databases.12.15.tgz
 
 ### measurements
 
-Cold run (while meme also installing):
+Cold run (run after rebooting machine):
 
 ```
 /usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
 	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
-	User time (seconds): 3220.77
-	System time (seconds): 47.66
-	Percent of CPU this job got: 3424%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:35.42
+	User time (seconds): 3204.90
+	System time (seconds): 25.68
+	Percent of CPU this job got: 3420%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.45
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1383536
+	Maximum resident set size (kbytes): 1388688
 	Average resident set size (kbytes): 0
-	Major (requiring I/O) page faults: 4
-	Minor (reclaiming a frame) page faults: 1032537
-	Voluntary context switches: 4325
-	Involuntary context switches: 7147
+	Major (requiring I/O) page faults: 1
+	Minor (reclaiming a frame) page faults: 654364
+	Voluntary context switches: 4506
+	Involuntary context switches: 6126
 	Swaps: 0
-	File system inputs: 436416
-	File system outputs: 1869568
+	File system inputs: 436168
+	File system outputs: 1869904
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
@@ -233,28 +234,28 @@ Cold run (while meme also installing):
 	Exit status: 0
 ```
 
-Warm run 1 (nothing else running):
+Warm run 1 (ran right after cold run):
 
 ```
-/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
-	Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out"
-	User time (seconds): 3210.82
-	System time (seconds): 63.38
-	Percent of CPU this job got: 3465%
-	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:34.48
+/usr/bin/time -v pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_warm.out
+        Command being timed: "pipeline/liquidator/motif_liquidator motif_databases/HUMAN/HOCOMOCOv9.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator_warm.out"
+	User time (seconds): 3212.70
+	System time (seconds): 31.52
+	Percent of CPU this job got: 3540%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:31.62
 	Average shared text size (kbytes): 0
 	Average unshared data size (kbytes): 0
 	Average stack size (kbytes): 0
 	Average total size (kbytes): 0
-	Maximum resident set size (kbytes): 1392236
+	Maximum resident set size (kbytes): 1404136
 	Average resident set size (kbytes): 0
 	Major (requiring I/O) page faults: 0
-	Minor (reclaiming a frame) page faults: 1208352
-	Voluntary context switches: 2918
-	Involuntary context switches: 7564
+	Minor (reclaiming a frame) page faults: 588163
+	Voluntary context switches: 1238
+	Involuntary context switches: 6089
 	Swaps: 0
-	File system inputs: 16
-	File system outputs: 1869568
+	File system inputs: 0
+	File system outputs: 1869904
 	Socket messages sent: 0
 	Socket messages received: 0
 	Signals delivered: 0
@@ -297,4 +298,12 @@ Correctness test:
 sort fimo.out > fimo.out.sorted
 sort motifliquidator.out > motifliquidator.out.sorted
 diff -s fimo.out.sorted motifliquidator.out.sorted
+Files fimo.out.sorted and motifliquidator.out.sorted are identical
+```
+
+Speedup Calculation:
+```
+(fimo wall seconds)/(motif liquidator wall seconds)
+(4*60*60+7*60+3)/(1*60+31.62)
+161.7878x faster in wall clock time
 ```
