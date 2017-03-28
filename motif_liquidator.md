@@ -11,6 +11,19 @@ From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeli
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
 * Permissive/free licensing with [MIT License](https://opensource.org/licenses/MIT)
 
+***
+
+* [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
+* [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
+* [Command Line Usage](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#command-line-usage)
+* [Developer Notes](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#developer-notes)
+    * [Compile from Source](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#compile-from-source)
+    * [Creating Binaries For Distribution](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#creating-binaries-for-distribution)
+* [Reproducible Performance Tests](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#performance-notes)
+
+***
+
+
 ## Quick Start
 
 ### 1. Download
@@ -70,7 +83,7 @@ $ diff -s <(sort fimo_HOCOMOCOv9_AHR_si.out) <(sort motifliquidator_HOCOMOCOv9_A
 Files /dev/fd/63 and /dev/fd/62 are identical
 ```
 
-## Command line usage
+## Command Line Usage
 
 ```
 $ motif_liquidator -h
@@ -163,7 +176,7 @@ liquidator$ tar -czvf liquidator_1.6_ubuntu_14_04.tar.gz liquidator
 # share on dropbox or something
 ```
 
-## Performance Notes
+## Reproducible Performance Tests
 
 Measurements were done on AWS EC2 instances
 * [c4.8xlarge](https://aws.amazon.com/ec2/instance-types/): 36 hyper threads, high frequency Intel Xeon E5-2666 v3 (Haswell) processors, 60 GB memory
