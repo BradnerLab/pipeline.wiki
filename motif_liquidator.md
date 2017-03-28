@@ -1,7 +1,7 @@
 ## Motif Liquidator: High Performance DNA Motif Analysis
 
 * [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
-    * [Collaborators](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#Collaborators)
+    * [Collaborators](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#collaborators)
 * [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
     * [Download](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#1-download)
 * [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
