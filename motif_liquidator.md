@@ -60,6 +60,12 @@ For example:
 $ wget https://www.dropbox.com/s/83gi7y5c2yzbsoz/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta
 $ wget https://www.dropbox.com/sh/342j6x5cx2r1vr8/AADLE4g39BOcjCkhQWQPquzHa/HOCOMOCOv9_AHR_si.meme
 $ motif_liquidator HOCOMOCOv9_AHR_si.meme 04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.chr1.fasta -o motifliquidator.out
+$ head -5 motifliquidator.out 
+#pattern name	sequence name	start	stop	strand	score	p-value	q-value	matched sequence
+AHR_si	WIGTC-HISEQ:4:2106:13465:96775#TTAGGC/1;1	7	15	+	11.4605	8.03e-05		ATTGCGTGT
+AHR_si	WIGTC-HISEQ:4:2203:18396:34488#TTAGGC/1;1	18	26	+	11.7763	5.38e-05		CTCGCGTGC
+AHR_si	WIGTC-HISEQ:4:1115:19032:44760#TTAGGC/1;0	20	28	-	11.75	5.98e-05		TGTGCGTGC
+AHR_si	WIGTC-HISEQ:4:1305:6766:23451#TTAGGC/1;1	20	28	-	11.75	5.98e-05		TGTGCGTGC
 ```
 
 Note that if you don't otherwise have the prerequisite shared libraries installed, you will need to `source source_this_from_this_directory.sh` as shown in the "Verify Tests Pass" section.
