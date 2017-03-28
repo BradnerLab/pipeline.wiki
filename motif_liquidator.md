@@ -2,6 +2,7 @@
 
 * [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
 * [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
+    * [Download](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#1-download)
 * [Comparison to FIMO](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#comparison-to-fimo)
 * [Command Line Usage](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#command-line-usage)
 * [Developer Notes](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#developer-notes)
