@@ -23,8 +23,6 @@
 
 ### Collaborators
 
-From the team that produced [bamliquidator](https://github.com/BradnerLab/pipeline/wiki/bamliquidator):
-
 * John DiMatteo
     * Senior Software Engineer at [Boulder Labs](http://www.boulderlabs.com/)
 * [Charles Y. Lin, Ph.D.](https://www.bcm.edu/people/view/charles-lin-ph-d/ddaaa0c6-4ffc-11e5-8d53-005056b104be)
