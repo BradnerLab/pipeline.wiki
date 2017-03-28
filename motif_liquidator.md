@@ -1,4 +1,4 @@
-# Motif Liquidator: High Performance DNA Motif Analysis
+## Motif Liquidator: High Performance DNA Motif Analysis
 
 * [Overview](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#motif-liquidator-high-performance-dna-motif-analysis)
 * [Quick Start](https://github.com/BradnerLab/pipeline/wiki/motif_liquidator#quick-start)
