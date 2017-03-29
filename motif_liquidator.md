@@ -19,7 +19,6 @@
     * motif_liquidator and FIMO results are identical
 * Multithreaded and optimized C++ to scale
 * Supports DNA sequences in FASTA file format, with beta support for the BAM file format
-* Permissive/free licensing with [MIT License](https://opensource.org/licenses/MIT)
 
 ### Collaborators
 
