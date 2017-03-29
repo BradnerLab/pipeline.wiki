@@ -23,17 +23,13 @@
 
 ### Collaborators
 
-* John DiMatteo
-    * Senior Software Engineer at [Boulder Labs](http://www.boulderlabs.com/)
-* [Charles Y. Lin, Ph.D.](https://www.bcm.edu/people/view/charles-lin-ph-d/ddaaa0c6-4ffc-11e5-8d53-005056b104be)
-    * Assistant Professor, Department of Molecular and Human Genetics, Dan L. Duncan Cancer Center, Baylor College of Medicine
-    * [charleslinlab.org](https://www.charleslinlab.org/)
-* Alexander Federation, Ph.D
-    * Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
+* John DiMatteo, Senior Software Engineer, [Boulder Labs](http://www.boulderlabs.com/)
+    * Motif Liquidator Lead Developer
+* [Charles Y. Lin, Ph.D.](https://www.charleslinlab.org/), Assistant Professor, Department of Molecular and Human Genetics, Dan L. Duncan Cancer Center, Baylor College of Medicine
+* [Alexander Federation, Ph.D](http://www.alexfederation.com/), Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
 University of Washington
-    * [alexfederation.com](http://www.alexfederation.com/)
-* Adam Torgerson
-    * Co-owner of [Boulder Labs](http://www.boulderlabs.com/)
+    * Originated idea to develop Motif Liquidator
+* Adam Torgerson, Co-owner of [Boulder Labs](http://www.boulderlabs.com/)
 
 ## Quick Start
 
