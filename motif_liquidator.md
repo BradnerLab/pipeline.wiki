@@ -23,12 +23,14 @@
 
 ### Collaborators
 
-* John DiMatteo, Senior Software Engineer, [Boulder Labs](http://www.boulderlabs.com/)
-    * Motif Liquidator Lead Developer
-* [Charles Y. Lin, Ph.D.](https://www.charleslinlab.org/), Assistant Professor, Department of Molecular and Human Genetics, Dan L. Duncan Cancer Center, Baylor College of Medicine
-* [Alexander Federation, Ph.D](http://www.alexfederation.com/), Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
+Alexander Federation originated the idea to develop motif liquidator.  John DiMatteo is the lead developer.
+
+* John DiMatteo, Senior Software Engineer at [Boulder Labs](http://www.boulderlabs.com/)
+* [Charles Y. Lin, Ph.D.](https://www.charleslinlab.org/)
+    * Assistant Professor, Department of Molecular and Human Genetics, Dan L. Duncan Cancer Center, Baylor College of Medicine
+* [Alexander Federation, Ph.D.](http://www.alexfederation.com/)
+    * Postdoctoral Fellow, [Altius Institute for Biomedical Sciences](http://www.stamlab.org/), Deptartments of Genome Science and Medicine,
 University of Washington
-    * Originated idea to develop Motif Liquidator
 * Adam Torgerson, Co-owner of [Boulder Labs](http://www.boulderlabs.com/)
 
 ## Quick Start
