@@ -23,7 +23,7 @@
 
 ### Collaborators
 
-Alexander Federation originated the idea to develop motif liquidator.  John DiMatteo is the lead developer.  Charles Lin's and Adam Torgerson's contributions and guidance were critical to completing motif liquidator.
+Dr. Alexander Federation originated the idea to develop motif liquidator.  John DiMatteo is the lead developer.  Dr. Charles Lin's and Adam Torgerson's contributions and guidance were critical to completing motif liquidator.
 
 * John DiMatteo, Senior Software Engineer at [Boulder Labs](http://www.boulderlabs.com/)
 * [Charles Y. Lin, Ph.D.](https://www.charleslinlab.org/)
