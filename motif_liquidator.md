@@ -203,7 +203,7 @@ Note that the tests below used Provisioned IOPs SSD (IO1) with 100 GiB and 5000 
 ```
 sudo apt-get install git libbam-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools cmake libz-dev libhdf5-serial-dev libboost-program-options-dev libboost-filesystem-dev libboost-system-dev unzip g++
 
-git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git`
+git clone -b motif_liquidator_matrix https://github.com/BradnerLab/pipeline.git
 cd pipeline/liquidator
 make cpp_test && make
 ./cpp_test # passed
