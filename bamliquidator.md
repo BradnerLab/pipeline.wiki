@@ -39,7 +39,7 @@ These instructions only currently work on Ubuntu 12.04 LTS and Ubuntu 14.04 LTS.
  sudo add-apt-repository ppa:bradner-computation/pipeline
  sudo apt-get update
  ```
- * If you get an error "add-apt-repository: command not found", then first do `apt-get install software-properties-common python-software-properties`
+ * If you get an error "add-apt-repository: command not found", then first do `sudo apt-get install software-properties-common python-software-properties`
 
 2. Install using the ppa:  
 
