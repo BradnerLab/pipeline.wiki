@@ -31,7 +31,7 @@
 
 # Install
 
-These instructions only currently work on Ubuntu 12.04 LTS, Ubuntu 14.04 LTS, and Ubuntu 16.04 LTS.  If you aren't running either of these, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
+These instructions only currently work on Ubuntu 12.04 LTS, Ubuntu 14.04 LTS, and Ubuntu 16.04 LTS.  If you are running something else, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
 
