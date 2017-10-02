@@ -325,6 +325,8 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
     * openSUSE Leap 42.2
         * use science repo, e.g. `sudo zypper addrepo https://download.opensuse.org/repositories/science/openSUSE_Leap_42.2/science.repo; sudo zypper refresh`
         * install dependencies with zypper, e.g. `sudo zypper install make gcc-c++ samtools-legacy samtools-legacy-devel zlib-devel boost-devel hdf5-devel tbb-devel libtcmalloc4 python-pip`
+            * zypper installs samtools at /usr/include/samtools-legacy, but bamliquidator expects it at /usr/include/samtools, and can be fixed with the following: `sudo ln -s /usr/include/samtools-legacy /usr/include/samtools`
+            * zypper installs `libtcmalloc_minimal.so.4`, but bamliquidator expects `libtcmalloc_minimal.so`, and can be fixed with the following: `sudo ln -s /usr/lib64/libtcmalloc_minimal.so.4 /usr/lib64/libtcmalloc_minimal.so`
         * upgrade pip, e.g. `sudo zypper install python-pip`
         * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy` <a name="Mac_OS_X"/>
     * Mac OS X (10.8 or later)
