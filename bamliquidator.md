@@ -317,6 +317,11 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
              * `sudo pip install --upgrade numexpr`
              * `sudo pip install --upgrade cython`
              * `sudo pip install --upgrade tables`
+    * openSUSE Leap 42.2
+             * use science repo, e.g. `sudo zypper addrepo https://download.opensuse.org/repositories/science/openSUSE_Leap_42.2/science.repo; sudo zypper refresh`
+             * install dependencies with zypper, e.g. `sudo zypper install make gcc-c++ samtools-legacy samtools-legacy-devel zlib-devel boost-devel hdf5-devel tbb-devel libtcmalloc4 python-pip`
+             * upgrade pip, e.g. `sudo zypper install python-pip`
+             * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy`
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
             * on XCode 5 or earlier, install the command line utilities: go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
@@ -353,11 +358,14 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * `sudo sh -c 'echo "enabled=1" >> /etc/yum.repos.d/devtools-1.1.repo'`
         * `sudo yum install devtoolset-1.1`
         * `scl enable devtoolset-1.1 bash`
+2. build and run unit tests, e.g.
 
 ```
 $ git clone https://github.com/BradnerLab/pipeline.git
 $ cd pipeline/bamliquidator_internal
 $ make
+$ python bamliquidatorbatch/test.py
+... # verify exit code is 0 and last couple lines of output says "OK"
 $ ./bamliquidator_bins 
 usage: ./bamliquidator_bins cell_type bin_size bam_file hdf5_file chr1 lenght1 ... 
 
