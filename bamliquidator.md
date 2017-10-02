@@ -7,7 +7,7 @@
 * [Performance](#Performance)  
 * [Developers](#Developers)
     * [getting started check list](#check-list)
-        * [motifliquidator](#ml-check-list)
+        * [Ubuntu 13.10 or later](#ubuntu_13.10_or_later)
     * [program components](#components)
 * [Frequently Asked Questions (FAQ)](#FAQ)
     * [What do the counts and normalized counts mean exactly?](#count-meaning)
@@ -304,7 +304,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 
 #### Developer Getting Started Check List
 1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
-    * Ubuntu 13.10 or later
+    * Ubuntu 13.10 or later <a name="ubuntu_13.10_or_later"/>
         * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr`
         * install bokeh:
             * `sudo pip install bokeh`
@@ -382,12 +382,6 @@ usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
 bamliquidator_batch.py: error: too few arguments
 $ 
 ```
-
-<a name="ml-check-list"/>
-
-#### Motif Liquidator Checklist
-
-This section has been moved; see https://github.com/BradnerLab/pipeline/wiki/motif_liquidator
 
 <a name="components"/>
 
