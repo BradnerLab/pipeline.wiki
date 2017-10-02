@@ -303,8 +303,8 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
 <a name="check-list"/>
 
 #### Developer Getting Started Check List
-1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy
-    * Ubuntu 13.10 or later <a name="ubuntu_13.10_or_later"/>
+1. install dependencies: SAMtools, HDF5, boost, Intel TBB, tcmalloc, PyTables (version 3 or later), Bokeh, NumPy <a name="ubuntu_13.10_or_later"/>
+    * Ubuntu 13.10 or later
         * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr`
         * install bokeh:
             * `sudo pip install bokeh`
