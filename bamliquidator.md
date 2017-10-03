@@ -312,12 +312,12 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
     * Ubuntu 13.10 or later
         * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev libtbb-dev samtools python python-numpy python-pandas python-redis python-pip python-software-properties python-tables python-numexpr`
         * install bokeh:
-            * `sudo pip install bokeh` <a name="ubuntu_12.04"/>
+            * `sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0"` <a name="ubuntu_12.04"/>
     * Ubuntu 12.04 LTS
         * dependencies in default apt repo: `sudo apt-get install git libbam-dev libhdf5-serial-dev libboost-dev libboost-timer-dev libgoogle-perftools-dev python-numpy python-pandas python-redis python-pip python-software-properties samtools libtbb-dev`
         * install bokeh
              * `sudo pip install six --upgrade`
-             * `sudo pip install bokeh`
+             * `sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0"`
         * upgrade to pytables 3 or later
              * `sudo pip install --upgrade numexpr`
              * `sudo pip install --upgrade cython`
@@ -327,7 +327,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * install dependencies with zypper, e.g. `sudo zypper install make gcc-c++ samtools-legacy samtools-legacy-devel zlib-devel boost-devel hdf5-devel tbb-devel libtcmalloc4 python-pip`
             * zypper installs samtools at /usr/include/samtools-legacy, but bamliquidator expects it at /usr/include/samtools, and can be fixed with the following: `sudo ln -s /usr/include/samtools-legacy /usr/include/samtools`
             * zypper installs `libtcmalloc_minimal.so.4`, but bamliquidator expects `libtcmalloc_minimal.so`, and can be fixed with the following: `sudo ln -s /usr/lib64/libtcmalloc_minimal.so.4 /usr/lib64/libtcmalloc_minimal.so`
-        * upgrade pip, e.g. `sudo zypper install python-pip`
+        * upgrade pip, e.g. `sudo pip install --upgrade pip`
         * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy` <a name="Mac_OS_X"/>
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
@@ -345,7 +345,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
              * e.g. download `get-pip.py` then `run sudo python get-pip.py`
         * `pip install six numexpr cython tables --upgrade --user`
-             * optionally also `pip install bokeh --upgrade --user` <a name="CentOS_6"/>
+             * optionally also `pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" --user` <a name="CentOS_6"/>
     * CentOS 6
         * these instructions assume the [EPEL](https://fedoraproject.org/wiki/EPEL) repository is used, which can be installed like this:
             * `sudo yum install wget`
@@ -357,7 +357,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
             * `sudo yum install python27`
             * `scl enable python27 bash`
             * `sudo easy_install-2.7 pip`
-            * `sudo pip install bokeh tables unittest2 scipy`
+            * `sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" tables unittest2 scipy`
             * note that whenever you run bamliquidator_batch, you will need to do so with python 2.7 or later, e.g. by first running `scl enable python27 bash`
 2. checkout, build the code, and verify runs
     * for CentOS users, the default gcc install is probably too old, you can install a newer version of gcc and set it as the default for a new bash session like this:
