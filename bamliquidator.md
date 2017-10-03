@@ -328,7 +328,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
             * zypper installs samtools at /usr/include/samtools-legacy, but bamliquidator expects it at /usr/include/samtools, and can be fixed with the following: `sudo ln -s /usr/include/samtools-legacy /usr/include/samtools`
             * zypper installs `libtcmalloc_minimal.so.4`, but bamliquidator expects `libtcmalloc_minimal.so`, and can be fixed with the following: `sudo ln -s /usr/lib64/libtcmalloc_minimal.so.4 /usr/lib64/libtcmalloc_minimal.so`
         * upgrade pip, e.g. `sudo pip install --upgrade pip`
-        * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy` <a name="Mac_OS_X"/>
+        * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0"` <a name="Mac_OS_X"/>
     * Mac OS X (10.8 or later)
         * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
             * on XCode 5 or earlier, install the command line utilities: go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
