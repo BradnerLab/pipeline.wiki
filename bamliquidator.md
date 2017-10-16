@@ -373,7 +373,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * `sudo sh -c 'echo "enabled=1" >> /etc/yum.repos.d/devtools-1.1.repo'`
         * `sudo yum install devtoolset-1.1`
         * `scl enable devtoolset-1.1 bash` <a name="build"/>
-2. checkout, build, and run unit tests, e.g.
+2. checkout, build, optionally add to path, and run unit tests, e.g.
 
 ```
 $ git clone https://github.com/BradnerLab/pipeline.git
@@ -381,20 +381,16 @@ $ cd pipeline/bamliquidator_internal
 $ make
 $ python bamliquidatorbatch/test.py
 ... # verify exit code is 0 and last couple lines of output says "OK"
-$ ./bamliquidator_bins 
-usage: ./bamliquidator_bins cell_type bin_size bam_file hdf5_file chr1 lenght1 ... 
-
-e.g. ./bamliquidator_bins mm1s 100000 /ifs/hg18/mm1s/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam chr1 247249719 chr2 242951149 chr3 199501827
-note that this application is intended to be run from bamliquidator_batch.py -- see
-https://github.com/BradnerLab/pipeline/wiki for more information
-$ cd ../
-$ ./bamliquidator_batch.py 
-usage: bamliquidator_batch.py [-h] [--output_directory OUTPUT_DIRECTORY]
-                              [--counts_file COUNTS_FILE]
-                              [--bin_size BIN_SIZE]
-                              [--regions_file REGIONS_FILE]
-                              bam_file_path
-bamliquidator_batch.py: error: too few arguments
+$ sudo ln -s `pwd`/bamliquidatorbatch/bamliquidator_batch.py /usr/local/bin/bamliquidator_batch # optional
+$ bamliquidator_batch 
+usage: bamliquidator_batch [-h] [-b BIN_SIZE | -r REGIONS_FILE]
+                           [-o OUTPUT_DIRECTORY] [-c COUNTS_FILE] [-f]
+                           [-e EXTENSION] [--sense {+,-,.}] [-m]
+                           [--region_format {gff,bed}] [--skip_plot]
+                           [--black_list BLACK_LIST [BLACK_LIST ...]] [-q]
+                           [-n NUMBER_OF_THREADS] [--xml_timings] [--version]
+                           bam_file_path
+bamliquidator_batch: error: too few arguments
 $ 
 ```
 
