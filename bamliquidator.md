@@ -11,6 +11,7 @@
         * [Ubuntu 12.04](#ubuntu_12.04)
         * [openSUSE Leap 42.2](#openSUSE_Leap_42.2)
         * [Mac OS X](#Mac_OS_X)
+        * [CentOS 7](#CentOS_7)
         * [CentOS 6](#CentOS_6)
         * [Build / Unit Tests](#build)
     * [program components](#components)
@@ -345,7 +346,15 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
              * e.g. download `get-pip.py` then `run sudo python get-pip.py`
         * `pip install six numexpr cython tables --upgrade --user`
-             * optionally also `pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" --user` <a name="CentOS_6"/>
+             * optionally also `pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" --user`<a name="CentOS_7"/>
+    * CentOS 7
+        * these instructions were tested on CentOS 7.4 and assume the [EPEL](https://fedoraproject.org/wiki/EPEL) repository is used, which can be installed like this:
+            * `sudo yum install wget`
+            * `wget https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm`
+            * `sudo rpm -ivh epel-release-latest-7.noarch.rpm`
+        * `sudo yum install git make automake gcc gcc-c++ samtools-devel python-devel boost-devel hdf5-devel gperftools-devel tbb-devel zlib-devel lapack-devel samtools cmake`
+        * `sudo easy_install-2.7 pip`
+        * install the python packages in a virtualenv or globally, e.g. `sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" tables unittest2 scipy` <a name="CentOS_6"/>
     * CentOS 6
         * these instructions assume the [EPEL](https://fedoraproject.org/wiki/EPEL) repository is used, which can be installed like this:
             * `sudo yum install wget`
