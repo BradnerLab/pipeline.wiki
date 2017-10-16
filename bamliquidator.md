@@ -368,13 +368,12 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
             * `sudo easy_install-2.7 pip`
             * `sudo pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" tables unittest2 scipy`
             * note that whenever you run bamliquidator_batch, you will need to do so with python 2.7 or later, e.g. by first running `scl enable python27 bash`
-2. checkout, build the code, and verify runs
-    * for CentOS users, the default gcc install is probably too old, you can install a newer version of gcc and set it as the default for a new bash session like this:
+      * the default CentOS 6 gcc install is probably too old; you can install a newer version of gcc and set it as the default for a new bash session like this:
         * `wget http://people.centos.org/tru/devtools-1.1/devtools-1.1.repo -P /etc/yum.repos.d`
         * `sudo sh -c 'echo "enabled=1" >> /etc/yum.repos.d/devtools-1.1.repo'`
         * `sudo yum install devtoolset-1.1`
         * `scl enable devtoolset-1.1 bash` <a name="build"/>
-2. build and run unit tests, e.g.
+2. checkout, build, and run unit tests, e.g.
 
 ```
 $ git clone https://github.com/BradnerLab/pipeline.git
