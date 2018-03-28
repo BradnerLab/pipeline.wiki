@@ -331,9 +331,10 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * upgrade pip, e.g. `sudo pip install --upgrade pip`
         * install python dependencies with pip, e.g. `sudo pip install numexpr cython tables scipy bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0"` <a name="Mac_OS_X"/>
     * Mac OS X (10.8 or later)
-        * install [XCode](https://developer.apple.com/xcode/) (5 or later) and the command line utilities
-            * on XCode 5 or earlier, install the command line utilities: go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
-            * in a terminal, verify that you can run `g++`.  you may get a message that you need to `sudo g++` and accept some Apple terms and conditions
+        * install [XCode](https://developer.apple.com/xcode/) (5 or later)
+            * on recent versions of XCode (such as 9.2) you don't need to do the following, but on XCode 5 (and possibly 6, 7, and 8) install the command line utilities:
+                * go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
+                * in a terminal, verify that you can run `g++`.  you may get a message that you need to `sudo g++` and accept some Apple terms and conditions
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
             * `brew tap homebrew/science`
             * `brew install samtools boost hdf5 google-perftools tbb`
