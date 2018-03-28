@@ -344,7 +344,7 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
                 * `export CPATH=/usr/local/include`
                 * `export LIBRARY_PATH=/usr/local/lib`
         * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
-             * e.g. download `get-pip.py` then `run sudo python get-pip.py`
+             * e.g. download [get-pip.py](https://pip.readthedocs.io/en/stable/installing/#installing-with-get-pip-py) then `run sudo python get-pip.py`
         * `pip install six numexpr cython tables --upgrade --user`
              * optionally also `pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" --user`<a name="CentOS_7"/>
     * CentOS 7
