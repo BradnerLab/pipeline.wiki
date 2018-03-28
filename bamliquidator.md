@@ -336,7 +336,6 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
                 * go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
                 * in a terminal, verify that you can run `g++`.  you may get a message that you need to `sudo g++` and accept some Apple terms and conditions
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
-            * `brew tap homebrew/science`
             * `brew install samtools boost hdf5 google-perftools tbb`
             * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
                 * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
