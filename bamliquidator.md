@@ -336,15 +336,16 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
                 * go to the Downloads tab within the Xcode Preferences menu and click "Install" next to the Command Line Tools entry
                 * in a terminal, verify that you can run `g++`.  you may get a message that you need to `sudo g++` and accept some Apple terms and conditions
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
-            * `brew install samtools boost hdf5 google-perftools tbb`
-            * `ln -s /usr/local/Cellar/samtools/0.1.19/include/bam /usr/local/include/samtools`
-                * the installed samtools version may vary on your system, e.g. replace 0.1.19 with 0.1.20 or whatever number is installed in your /usr/local/Cellar/samtools/ directory
+            * `brew tap brewsci/homebrew-science`
+            * `brew install wget brewsci/science/samtools@0.1 boost hdf5 google-perftools tbb`
+            * `ln -s /usr/local/Cellar/samtools\@0.1/0.1.20/include/bam /usr/local/include/samtools`
+                * the installed samtools version may vary on your system, update the path as necessary based on the contents of your /usr/local/Cellar/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
             * if `/usr/local/include/` and/or `/usr/local/lib` aren't included in the C++ default search paths, add it, e.g. by adding the following to your `~/.profile`:
                 * `export CPATH=/usr/local/include`
                 * `export LIBRARY_PATH=/usr/local/lib`
         * install [pip](https://pip.readthedocs.org/en/stable/installing/#install-pip)
-             * e.g. download [get-pip.py](https://pip.readthedocs.io/en/stable/installing/#installing-with-get-pip-py) then `run sudo python get-pip.py`
+             * e.g. `wget https://bootstrap.pypa.io/get-pip.py` then `sudo python get-pip.py`
         * `pip install six numexpr cython tables --upgrade --user`
              * optionally also `pip install bokeh==0.9.3 "openpyxl>=1.6.1,<2.0.0" --user`<a name="CentOS_7"/>
     * CentOS 7
