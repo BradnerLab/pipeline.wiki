@@ -338,7 +338,9 @@ Please email jdimatteo@gmail.com to share your performance results.  Please use 
         * install and use [homebrew](http://brew.sh/) for the rest of the dependencies, and then run:
             * `brew tap brewsci/homebrew-science`
             * `brew install wget brewsci/science/samtools@0.1 boost hdf5 google-perftools tbb`
-            * `ln -s /usr/local/Cellar/samtools\@0.1/0.1.20/include/bam /usr/local/include/samtools`
+            * add symlinks
+                * `ln -s /usr/local/Cellar/samtools\@0.1/0.1.20/include/bam /usr/local/include/samtools`
+                * `ln -s /usr/local/Cellar/samtools\@0.1/0.1.20/lib/libbam.1.dylib /usr/local/lib/libbam.dylib`
                 * the installed samtools version may vary on your system, update the path as necessary based on the contents of your /usr/local/Cellar/ directory
                 * this is so that the sam.h can be found in a default search path in the same directory "samtools" as setup by the Ubuntu package libbam-dev
             * if `/usr/local/include/` and/or `/usr/local/lib` aren't included in the C++ default search paths, add it, e.g. by adding the following to your `~/.profile`:
