@@ -66,6 +66,8 @@ chr10.html  chr12.html  chr14.html  chr16.html  chr18.html  chr1.html   chr21.ht
 chr11.html  chr13.html  chr15.html  chr17.html  chr19.html  chr20.html  chr22.html  chr3.html  chr5.html  chr7.html  chr9.html  chrY.html  log.txt
 ```
 
+For more information on docker, please read https://docs.docker.com/get-started/ .
+
 # Alternative Install
 
 These instructions only currently work on Ubuntu 14.04 LTS and Ubuntu 16.04 LTS.  If you are running something else, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
