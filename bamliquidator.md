@@ -70,7 +70,7 @@ For more information on docker, please read https://docs.docker.com/get-started/
 
 # Alternative Install
 
-These instructions only currently work on Ubuntu 14.04 LTS and Ubuntu 16.04 LTS.  If you are running something else, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
+These instructions only currently work on Ubuntu 14.04 LTS and Ubuntu 16.04 LTS.  If you are running something else, please [use the docker image](#Install) or [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
 
