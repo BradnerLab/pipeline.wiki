@@ -37,6 +37,37 @@
 
 # Install
 
+Please run via the docker image [bioliquidator/bamliquidator](https://hub.docker.com/r/bioliquidator/bamliquidator/).  The following shows example usage (including downloading sample input .bam files):
+
+```
+$ wget https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
+$ wget https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam.bai
+$ mkdir output
+$ time docker run --rm --user `id -u`:`id -g` \
+  -v $PWD:/input:ro -v $PWD/output:/output \
+  bioliquidator/bamliquidator \
+  /input/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam -o /output
+Liquidating /input/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam (file 1 of 1)
+Liquidation completed: 5.242445 seconds, 29059326 reads, 5.531770 millions of reads per second
+Cell Types: input
+Normalizing and calculating percentiles for cell type input
+Indexing normalized counts
+Plotting
+-- skipping plotting chrM because not enough bins (only 1)
+-- skipping plotting chrM because not enough bins (only 1)
+Summarizing
+Post liquidation processing took 2.068062 seconds
+
+real    0m9.044s
+user    0m0.108s
+sys    0m0.012s
+$ ls output
+chr10.html  chr12.html  chr14.html  chr16.html  chr18.html  chr1.html   chr21.html  chr2.html  chr4.html  chr6.html  chr8.html  chrX.html  counts.h5  summary.html
+chr11.html  chr13.html  chr15.html  chr17.html  chr19.html  chr20.html  chr22.html  chr3.html  chr5.html  chr7.html  chr9.html  chrY.html  log.txt
+```
+
+# Alternative Install
+
 These instructions only currently work on Ubuntu 14.04 LTS and Ubuntu 16.04 LTS.  If you are running something else, please [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
