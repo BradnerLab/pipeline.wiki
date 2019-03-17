@@ -1,6 +1,7 @@
 ###  Overview
 
 * `make dput` needs to be run from a proper environment to update the bamliquidator ppa version
+    * prerequisites in addition to [developer setup](https://github.com/BradnerLab/pipeline/wiki/bamliquidator#check-list) on Ubuntu 18.04: `sudo apt install devscripts python-all python-stdeb dput`
 * the Bradner Lab main EC2 instance is configured for packaging with the user `packager`
     * you can use the ubuntu ssh key to as packager
     * if you need the gpg passphrase, contact jdimatteo@gmail.com 
