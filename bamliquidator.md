@@ -96,6 +96,7 @@ sudo pip uninstall BamLiquidatorBatch
 ```
 
 <a name="Docker"/>
+
 # Alternative Install Using Docker
 
 Please run via the docker image [bioliquidator/bamliquidator](https://hub.docker.com/r/bioliquidator/bamliquidator/).  The following shows example usage (including downloading sample input .bam files):
@@ -130,6 +131,7 @@ chr11.html  chr13.html  chr15.html  chr17.html  chr19.html  chr20.html  chr22.ht
 For more information on docker, please read https://docs.docker.com/get-started/ .
 
 <a name="Usage"/>
+
 # Usage
 
 <a name="bamliquidator_batch">
