@@ -37,7 +37,7 @@
 
 # Install
 
-These instructions only currently work on Ubuntu 18.04 LTS, Ubuntu 16.04 LTS, and Ubuntu 14.04 LTS.  If you are running something else, please [use the docker image](#Install) or [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
+These instructions only currently work on Ubuntu 18.04 LTS, Ubuntu 16.04 LTS, and Ubuntu 14.04 LTS.  If you are running something else, please [use the docker image](#Docker) or [follow the developer instructions to build from source](#check-list) or contact jdimatteo@gmail.com for additional help.
 
 1. Add the Bradner Lab pipeline PPA from a [terminal](https://help.ubuntu.com/community/UsingTheTerminal):
 
@@ -95,8 +95,7 @@ Note that older versions also had a pip component, which may require an addition
 sudo pip uninstall BamLiquidatorBatch
 ```
 
-<a name="Usage"/>
-
+<a name="Docker"/>
 # Alternative Install Using Docker
 
 Please run via the docker image [bioliquidator/bamliquidator](https://hub.docker.com/r/bioliquidator/bamliquidator/).  The following shows example usage (including downloading sample input .bam files):
@@ -130,6 +129,7 @@ chr11.html  chr13.html  chr15.html  chr17.html  chr19.html  chr20.html  chr22.ht
 
 For more information on docker, please read https://docs.docker.com/get-started/ .
 
+<a name="Usage"/>
 # Usage
 
 <a name="bamliquidator_batch">
