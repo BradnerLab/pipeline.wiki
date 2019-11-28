@@ -102,7 +102,7 @@ sudo pip uninstall BamLiquidatorBatch
 Please run via the docker image [bioliquidator/bamliquidator](https://hub.docker.com/r/bioliquidator/bamliquidator/).  The following shows example usage (including downloading sample input .bam files):
 
 ```
-$ wget https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
+$ wget https://www.dropbox.com/s/bu75ojqr2ibkf57/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam
 $ wget https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam.bai
 $ mkdir output
 $ time docker run --rm --user `id -u`:`id -g` \
