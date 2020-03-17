@@ -1,5 +1,6 @@
 * [Overview](#Overview)  
 * [Install / Upgrade / Uninstall](#Install)  
+# [Alternative Install Using Docker](#Docker)
 * [Usage](#Usage)
     * [bamliquidator_batch](#bamliquidator_batch)
     * [bamliquidator](#bamliquidator)
