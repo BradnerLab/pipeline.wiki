@@ -108,6 +108,7 @@ $ wget https://www.dropbox.com/s/a71ngagu2k8pgiv/04032013_D1L57ACXX_4.TTAGGC.hg1
 $ mkdir output
 $ time docker run --rm --user `id -u`:`id -g` \
   -v $PWD:/input:ro -v $PWD/output:/output \
+  --pull=always \
   bioliquidator/bamliquidator \
   /input/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam -o /output
 Liquidating /input/04032013_D1L57ACXX_4.TTAGGC.hg18.bwt.sorted.bam (file 1 of 1)
